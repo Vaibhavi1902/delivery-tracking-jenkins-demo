@@ -1,0 +1,20 @@
+
+version: "3.8"
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "4000:4000"
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+  sonarqube:
+    image: sonarqube:lts
+    ports:
+      - "9000:9000"
